@@ -6,7 +6,7 @@ export const person = {
   phone: "(914) 446-0465",
   linkedin: "https://www.linkedin.com/in/rishi1111",
   github: "https://github.com/errno404",
-  resume: "/Rishi_Kumar_Resume.pdf",
+  resume: "/Rishi_Resume.pdf",
   location: "New York, NY",
 };
 

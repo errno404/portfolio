@@ -305,7 +305,7 @@ function Contact() {
         <a href={`tel:${person.phone.replace(/\D/g, "")}`}>
           <Phone size={16} aria-hidden="true" /> {person.phone}
         </a>
-        <a href={person.resume} download>
+        <a href={person.resume} download="Rishi Resume.pdf">
           <Download size={16} aria-hidden="true" /> Résumé (PDF)
         </a>
       </div>
@@ -528,7 +528,7 @@ function ResumePage() {
         View it here or download the PDF.
       </PageHead>
       <div className="hero-cta resume-cta">
-        <a className="btn btn-primary" href={person.resume} download>
+        <a className="btn btn-primary" href={person.resume} download="Rishi Resume.pdf">
           <Download size={16} aria-hidden="true" /> Download PDF
         </a>
         <a className="btn" href={person.resume} target="_blank" rel="noreferrer">
