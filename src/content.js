@@ -247,17 +247,17 @@ export const expertise = [
   {
     group: "Backend and data",
     tools: ["FastAPI", "Node.js", "Express", "PostgreSQL", "Redis", "Supabase", "Kafka"],
-    also: ["REST APIs", "Microservices", "Distributed systems", "Data pipelines", "WebSockets"],
+    also: ["REST APIs", "gRPC", "Microservices", "Distributed systems", "Data pipelines", "WebSockets", "pgvector", "CRDTs"],
   },
   {
     group: "AI and LLM",
     tools: ["Claude Code", "OpenAI", "Gemini", "Pinecone", "Cohere", "Vapi", "ElevenLabs"],
-    also: ["Agentic AI", "RAG", "LLM evaluation"],
+    also: ["Agentic AI", "Tool calling", "RAG", "Hybrid retrieval", "LLM evaluation", "MCP", "LangGraph", "LLM-as-a-judge"],
   },
   {
     group: "Cloud and DevOps",
     tools: ["AWS", "Docker", "Terraform", "GitHub Actions", "Vercel", "Render", "Git"],
-    also: ["Linux", "CI/CD"],
+    also: ["Linux", "CI/CD", "OpenTelemetry"],
   },
 ];
 
