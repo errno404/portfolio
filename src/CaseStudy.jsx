@@ -24,7 +24,7 @@ export default function CaseStudy({ item }) {
   const x = item.experiment;
   return (
     <article className="detail">
-      <header className="detail-head">
+      <header className="detail-head case-head">
         <div className="detail-titles">
           <p className="eyebrow">{item.category}</p>
           <h3>{item.name}</h3>
