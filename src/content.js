@@ -281,7 +281,7 @@ export const cardSpec = {
     tech: "Python · Pinecone · BM25 · Cohere",
     links: [
       { label: "Live demo", href: "https://secfrontend.vercel.app/" },
-      { label: "GitHub", href: "https://github.com/errno404/sec-rag-engine" },
+      { label: "GitHub", href: "https://github.com/rishi-swe/sec-rag-engine" },
     ],
   },
   "mario-sdk": {

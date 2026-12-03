@@ -1,5 +1,5 @@
-/* Subscription Billing Service. Every statement is taken from github.com/errno404/billing-service. */
-const REPO = "https://github.com/errno404/billing-service";
+/* Subscription Billing Service. Every statement is taken from github.com/rishi-swe/billing-service. */
+const REPO = "https://github.com/rishi-swe/billing-service";
 const CI = `${REPO}/actions/runs/44648700697`;
 
 export const billingProject = {

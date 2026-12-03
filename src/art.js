@@ -2,7 +2,7 @@
    Every number comes from the project's published experiment and test evidence. */
 const IMG = "/projects/agent-regression-tester";
 const LIVE = "https://agent-regression-tester.onrender.com";
-const REPO = "https://github.com/errno404/agent-regression-tester";
+const REPO = "https://github.com/rishi-swe/agent-regression-tester";
 const DESC = "A regression testing tool for AI agents that evaluates tool execution, compares agent versions and helps engineers investigate behavioral failures.";
 
 export const artShots = {
