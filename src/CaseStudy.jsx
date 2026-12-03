@@ -62,7 +62,7 @@ export default function CaseStudy({ item }) {
       <section className="block">
         <h4>How it fits together</h4>
         <p className="detail-summary">{item.architecture}</p>
-        <div className="diagram-scroll">
+        <div className="diagram-scroll case-diagram">
           <Diagram {...item.diagram} label="The engineer starts a run; the runner calls the agent adapter and the evaluator, then saves each trial to SQLite" />
         </div>
       </section>
