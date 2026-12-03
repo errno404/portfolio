@@ -3,7 +3,7 @@
 const IMG = "/projects/agent-regression-tester";
 const LIVE = "https://agent-regression-tester.onrender.com";
 const REPO = "https://github.com/errno404/agent-regression-tester";
-const DESC = "Regression testing for tool-calling AI agents. Run evaluations, compare versions and investigate failures using recorded execution evidence.";
+const DESC = "A regression testing tool for AI agents that evaluates tool execution, compares agent versions and helps engineers investigate behavioral failures.";
 
 export const artShots = {
   comparison: { src: `${IMG}/version-comparison.webp`, alt: "Comparison view: pass rates of 55.2% and 62.5%, a difference of +7.3 points and a 95% interval from -4.2 to +20.8", caption: "Comparing two prompt versions. The interval includes zero, so the tool does not call it an improvement." },
@@ -17,36 +17,32 @@ export const artProject = {
   cats: ["AI/LLM"],
   year: "2026",
   name: "Agent Regression Tester",
-  tagline: "Regression testing for tool-calling AI agents.",
+  tagline: "Agent evaluation tool",
   oneLine: DESC,
   status: "Live · Open source",
   period: "Dec 2026",
   headline: { value: "192", label: "real LLM trials" },
-  category: "Applied AI · Evaluation",
+  category: "Applied AI · Evaluation Engineering",
   links: [{ label: "Live application", href: LIVE }, { label: "GitHub", href: REPO }],
   metrics: [
     { v: "48", l: "evaluation cases" },
-    { v: "192", l: "held-out real LLM executions" },
+    { v: "192", l: "held-out real LLM trials" },
     { v: "95", l: "automated tests" },
     { v: "96%", l: "evaluator line coverage" },
   ],
   hero: artShots.comparison,
-  why: "A new agent version can perform better on average while breaking individual behaviors. I built this tool to detect those regressions and inspect the evidence behind them.",
+  problem: "Changes to an AI agent can improve its overall performance while introducing failures in specific tasks. I built Agent Regression Tester to identify those regressions and make agent behavior easier to evaluate and debug.",
   highlights: [
-    { area: "Deterministic evaluation", text: "Validate tool arguments, execution results and structured task outcomes against predefined expectations." },
-    { area: "Version comparison", text: "Compare repeated evaluations using matched cases and statistical uncertainty. Both runs must share the model, its settings, the cases and the tool data." },
-    { area: "Failure investigation", text: "Inspect failed assertions, recorded tool calls and the agent's structured response." },
+    { area: "Deterministic evaluation", text: "Validates tool arguments, execution results and structured task outcomes against predefined expectations." },
+    { area: "Regression analysis", text: "Compares repeated trials across matched evaluation cases using a paired bootstrap to estimate uncertainty." },
+    { area: "Failure investigation", text: "Connects failed assertions to recorded tool calls, returned evidence and agent responses." },
   ],
-  architecture: [
-    "I start a run from the web app or the command line.",
-    "A runner calls the agent, checks each try with fixed rules and saves it to SQLite.",
-    "On the live app you can try it with two rule-based agents (no AI model).",
-  ],
+  architecture: "The evaluation engine is independent of the reference agent. A shared runner executes agents through an adapter, evaluates their behavior and persists trial results in SQLite. The React interface and command-line interface use the same evaluation engine.",
   diagram: {
     nodes: [
       { id: "you", x: 10, y: 132, label: "Engineer", sub: "web app or CLI", tone: "edge" },
       { id: "runner", x: 230, y: 132, label: "Runner", sub: "one run at a time", tone: "core" },
-      { id: "agent", x: 450, y: 48, label: "Agent adapter", sub: "model and tools", tone: "core" },
+      { id: "agent", x: 450, y: 48, label: "Agent adapter", sub: "agent under test", tone: "core" },
       { id: "checks", x: 450, y: 216, label: "Evaluator", sub: "returns check results", tone: "core" },
       { id: "db", x: 450, y: 132, label: "SQLite", sub: "runner saves trials", tone: "store" },
     ],
@@ -54,25 +50,25 @@ export const artProject = {
   },
   experiment: {
     rates: [
-      { v: "55.2%", l: "old prompt (53 of 96 passed)" },
-      { v: "62.5%", l: "new prompt (60 of 96 passed)" },
+      { v: "55.2%", l: "baseline pass rate (53 of 96)" },
+      { v: "62.5%", l: "candidate pass rate (60 of 96)" },
     ],
-    points: [
-      "Same model (Qwen2.5-7B, 4-bit), two prompts, 32 cases, 3 tries each.",
-      "2 cases got worse: the agent answered key_error, which isn't an allowed cause.",
-      "The new prompt used about 64% more prompt tokens.",
-      "Not proven better. The cases are made up, and the new prompt had an unfair edge: it names my simulator's log messages.",
+    text: [
+      "Across 192 held-out trials, the candidate prompt passed more evaluations but introduced regressions in two cases and increased prompt token usage by approximately 64%. The 95% bootstrap interval did not establish an improvement.",
+      "Both regressed cases included unsuccessful trials in which the agent retrieved relevant logs but returned an unsupported root-cause classification. The recorded execution evidence made it possible to identify the mismatch between the observed error and the required diagnosis.",
+      "The experiment used controlled synthetic incidents and one local language model. The candidate prompt included simulator-specific guidance; the complete methodology and limitations are documented in the repository.",
     ],
     image: artShots.failure,
     report: `${REPO}/blob/main/experiments/REPORT.md`,
   },
+  tryIt: "The hosted application supports interactive rule-based evaluations and exploration of recorded LLM experiments. Real-model evaluations can be run locally.",
   stack: ["Python", "FastAPI", "React", "TypeScript", "SQLite", "Docker", "OpenAI SDK"],
   article: "agent-regression-tester-end-to-end",
   card: {
     category: "Applied AI · Evaluation",
     title: "Agent Regression Tester",
     desc: DESC,
-    metric: "192 real LLM executions · 95 automated tests",
+    metric: "192 real LLM trials · 95 automated tests",
     tech: "Python · FastAPI · React · TypeScript",
     links: [{ label: "Live app", href: LIVE }, { label: "GitHub", href: REPO }, { label: "Article", href: "/blog/agent-regression-tester-end-to-end", internal: true }],
   },

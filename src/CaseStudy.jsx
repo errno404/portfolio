@@ -14,14 +14,6 @@ const Metrics = ({ items }) => (
   </div>
 );
 
-const Points = ({ items }) => (
-  <ul className="bullets case-points">
-    {items.map((t) => (
-      <li key={t}>{t}</li>
-    ))}
-  </ul>
-);
-
 const External = ({ href, children }) => (
   <a className="btn btn-small" href={href} target="_blank" rel="noreferrer">
     {children} <ArrowUpRight size={14} aria-hidden="true" />
@@ -52,8 +44,8 @@ export default function CaseStudy({ item }) {
       <Figure {...item.hero} />
 
       <section className="block">
-        <h4>Why I built it</h4>
-        <p className="detail-summary">{item.why}</p>
+        <h4>The problem</h4>
+        <p className="detail-summary">{item.problem}</p>
       </section>
 
       <section className="block">
@@ -68,31 +60,38 @@ export default function CaseStudy({ item }) {
       </section>
 
       <section className="block">
-        <h4>How it fits together</h4>
-        <Points items={item.architecture} />
+        <h4>Architecture</h4>
+        <p className="detail-summary">{item.architecture}</p>
         <div className="diagram-scroll case-diagram">
           <Diagram {...item.diagram} label="The engineer starts a run; the runner calls the agent adapter and the evaluator, then saves each trial to SQLite" />
         </div>
       </section>
 
       <section className="block case-experiment">
-        <h4>What the experiment showed</h4>
+        <h4>Experimental findings</h4>
         <Metrics items={x.rates} />
-        <Points items={x.points} />
+        {x.text.map((t) => (
+          <p key={t} className="detail-summary">{t}</p>
+        ))}
         <Figure {...x.image} />
-        <div className="links">
-          <a className="btn btn-small btn-primary" href={`/blog/${item.article}`}>Read the engineering article</a>
-          <External href={x.report}>Experiment report</External>
-        </div>
       </section>
 
       <section className="block">
-        <h4>Technology</h4>
+        <h4>Try the application</h4>
+        <p className="detail-summary">{item.tryIt}</p>
+      </section>
+
+      <section className="block">
+        <h4>Technology and resources</h4>
         <ul className="tags">
           {item.stack.map((t) => (
             <li key={t}>{t}</li>
           ))}
         </ul>
+        <div className="links case-resources">
+          <a className="btn btn-small btn-primary" href={`/blog/${item.article}`}>Read the engineering article</a>
+          <External href={x.report}>Experiment report</External>
+        </div>
       </section>
     </article>
   );
