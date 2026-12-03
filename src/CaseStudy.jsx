@@ -14,6 +14,14 @@ const Metrics = ({ items }) => (
   </div>
 );
 
+const Points = ({ items }) => (
+  <ul className="bullets case-points">
+    {items.map((t) => (
+      <li key={t}>{t}</li>
+    ))}
+  </ul>
+);
+
 const External = ({ href, children }) => (
   <a className="btn btn-small" href={href} target="_blank" rel="noreferrer">
     {children} <ArrowUpRight size={14} aria-hidden="true" />
@@ -61,7 +69,7 @@ export default function CaseStudy({ item }) {
 
       <section className="block">
         <h4>How it fits together</h4>
-        <p className="detail-summary">{item.architecture}</p>
+        <Points items={item.architecture} />
         <div className="diagram-scroll case-diagram">
           <Diagram {...item.diagram} label="The engineer starts a run; the runner calls the agent adapter and the evaluator, then saves each trial to SQLite" />
         </div>
@@ -70,9 +78,7 @@ export default function CaseStudy({ item }) {
       <section className="block case-experiment">
         <h4>What the experiment showed</h4>
         <Metrics items={x.rates} />
-        {x.text.map((t) => (
-          <p key={t} className="detail-summary">{t}</p>
-        ))}
+        <Points items={x.points} />
         <Figure {...x.image} />
         <div className="links">
           <a className="btn btn-small btn-primary" href={`/blog/${item.article}`}>Read the engineering article</a>

@@ -1453,3 +1453,6 @@ html, body { overflow-x: clip; }
 @media (max-width: 640px) { .detail-head.case-head { flex-direction: column; gap: 10px; } }
 .case-experiment .links { margin-top: 20px; }
 .diagram-scroll.case-diagram { margin-top: 20px; }
+.case-points { margin-top: 12px; max-width: 70ch; }
+/* The diagram is too wide to read on a phone; the points above it say the same thing. */
+@media (max-width: 640px) { .diagram-scroll.case-diagram { display: none; } }

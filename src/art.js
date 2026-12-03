@@ -37,7 +37,11 @@ export const artProject = {
     { area: "Version comparison", text: "Compare repeated evaluations using matched cases and statistical uncertainty. Both runs must share the model, its settings, the cases and the tool data." },
     { area: "Failure investigation", text: "Inspect failed assertions, recorded tool calls and the agent's structured response." },
   ],
-  architecture: "The web app and command line share one evaluation engine. A runner calls the agent through a small adapter, checks each trial and stores it in SQLite. The agent being tested investigates synthetic incidents with four read-only tools. A trial passes only when every required check passes, and if a required check needs a trace that is missing, the trial is marked invalid instead of being guessed at. On the hosted app, visitors can run two rule-based agents, not a language model, compare them and open any failure. The recorded LLM runs there are read-only.",
+  architecture: [
+    "I start a run from the web app or the command line.",
+    "A runner calls the agent, checks each try with fixed rules and saves it to SQLite.",
+    "On the live app you can try it with two rule-based agents (no AI model).",
+  ],
   diagram: {
     nodes: [
       { id: "you", x: 10, y: 132, label: "Engineer", sub: "web app or CLI", tone: "edge" },
@@ -50,13 +54,14 @@ export const artProject = {
   },
   experiment: {
     rates: [
-      { v: "55.2%", l: "baseline pass rate (53 of 96)" },
-      { v: "62.5%", l: "candidate pass rate (60 of 96)" },
+      { v: "55.2%", l: "old prompt (53 of 96 passed)" },
+      { v: "62.5%", l: "new prompt (60 of 96 passed)" },
     ],
-    text: [
-      "I compared two prompts for the same local language model (Qwen2.5-7B-Instruct, 4-bit) across 32 held-out cases, with three trials per case for each version. The candidate passed 60 of 96 trials against 53 for the baseline, but two individual cases regressed and prompt token usage increased by approximately 64%. The uncertainty interval did not establish an improvement.",
-      "In both regressed cases the failed trials answered key_error. The agent had searched the logs and the KeyError really was there, but key_error is not one of the allowed root-cause labels, so the report was rejected. The correct label was bad_deployment.",
-      "The incidents are synthetic, and the candidate prompt had a simulator-specific advantage: it names log messages the simulator writes.",
+    points: [
+      "Same model (Qwen2.5-7B, 4-bit), two prompts, 32 cases, 3 tries each.",
+      "2 cases got worse: the agent answered key_error, which isn't an allowed cause.",
+      "The new prompt used about 64% more prompt tokens.",
+      "Not proven better. The cases are made up, and the new prompt had an unfair edge: it names my simulator's log messages.",
     ],
     image: artShots.failure,
     report: `${REPO}/blob/main/experiments/REPORT.md`,
