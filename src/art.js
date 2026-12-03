@@ -43,10 +43,10 @@ export const artProject = {
       { id: "you", x: 10, y: 132, label: "Engineer", sub: "web app or CLI", tone: "edge" },
       { id: "runner", x: 230, y: 132, label: "Runner", sub: "one run at a time", tone: "core" },
       { id: "agent", x: 450, y: 48, label: "Agent adapter", sub: "model and tools", tone: "core" },
-      { id: "checks", x: 450, y: 216, label: "Evaluator", sub: "deterministic checks", tone: "core" },
-      { id: "db", x: 670, y: 216, label: "SQLite", sub: "trials and traces", tone: "store" },
+      { id: "checks", x: 450, y: 216, label: "Evaluator", sub: "returns check results", tone: "core" },
+      { id: "db", x: 450, y: 132, label: "SQLite", sub: "runner saves trials", tone: "store" },
     ],
-    edges: [["you", "runner"], ["runner", "agent"], ["runner", "checks"], ["checks", "db"]],
+    edges: [["you", "runner"], ["runner", "agent"], ["runner", "db"], ["runner", "checks"]],
   },
   experiment: {
     rates: [

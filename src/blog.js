@@ -4,7 +4,7 @@ import { artShots } from "./art.js";
 export const posts = [
   {
     slug: "agent-regression-tester-end-to-end",
-    title: "When a better AI agent still breaks existing behavior",
+    title: "When a higher agent evaluation score hides regressions",
     date: "2026-12-03",
     tags: ["AI Agents", "Evaluation", "Reliability"],
     excerpt:
