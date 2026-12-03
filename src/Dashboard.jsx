@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Diagram from "./Diagram.jsx";
+import Figure from "./Figure.jsx";
 import { StackTiles } from "./Stack.jsx";
 import { projects, work } from "./data.js";
 import { expertise } from "./content.js";
@@ -43,6 +44,8 @@ export function Detail({ item, kind }) {
           <span className="chip">{item.period}</span>
         </div>
       </header>
+
+      {item.hero && <Figure {...item.hero} />}
 
       {/* 2. Strongest engineering highlights */}
       <section className="block">
@@ -103,6 +106,17 @@ export function Detail({ item, kind }) {
               ))}
             </div>
           )}
+          {item.finding && (
+            <div className="finding">
+              <h5>{item.finding.title}</h5>
+              {item.finding.text.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+              {item.finding.images.map((f) => (
+                <Figure key={f.src} {...f} />
+              ))}
+            </div>
+          )}
           {!(item.metrics?.length > 0) && item.results?.length > 0 && (
             <table className="results">
               <tbody>
@@ -139,11 +153,21 @@ export function Detail({ item, kind }) {
       {(item.images?.length > 0 || code.length > 0 || item.article) && (
         <section className="block">
           <h4>{isProject ? "Screens, demo and source" : "Links"}</h4>
+          {item.video && (
+            <figure className="fig">
+              <video controls preload="none" playsInline poster={item.video.poster} src={item.video.src} aria-label={item.video.caption} />
+              <figcaption>{item.video.caption}</figcaption>
+            </figure>
+          )}
           {item.images?.length > 0 && (
             <div className="shots">
-              {item.images.map((src) => (
-                <img key={src} src={src} alt={`${title} screenshot`} loading="lazy" />
-              ))}
+              {item.images.map((img) =>
+                typeof img === "string" ? (
+                  <img key={img} src={img} alt={`${title} screenshot`} loading="lazy" />
+                ) : (
+                  <Figure key={img.src} {...img} />
+                )
+              )}
             </div>
           )}
           <div className="links">

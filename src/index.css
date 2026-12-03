@@ -1441,3 +1441,12 @@ html, body { overflow-x: clip; }
 /* menu drawer: never chain scrolling to the page behind it */
 .drawer { overscroll-behavior: contain; overflow-y: auto; -webkit-overflow-scrolling: touch; height: 100vh; height: 100dvh; }
 .drawer-scrim { touch-action: none; overscroll-behavior: contain; }
+
+/* Captioned screenshots and the walkthrough video */
+.fig { margin: 16px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.fig img, .fig video { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; display: block; }
+.fig figcaption { color: var(--muted); font-size: 0.88rem; line-height: 1.5; max-width: 70ch; }
+.finding { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.finding p { max-width: 70ch; color: var(--muted); }
+.post-body .fig { margin: 0; }
+.shots .fig { margin: 0; }

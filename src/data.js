@@ -1,3 +1,4 @@
+import { artProject } from "./art.js";
 import { projectContent, marioProject, workContent, minimal, xp, cardSpec, homeExperience, aboutLead } from "./content.js";
 export const person = {
   name: "Rishi",
@@ -389,7 +390,7 @@ export const work = [
   },
 ];
 
-export const featured = ["callpilot", "alphabrief", "mario-sdk"];
+export const featured = ["agent-regression-tester", "alphabrief", "mario-sdk"];
 
 // Layer the rewritten presentation fields on top of the original data.
 projects.splice(1, 0, marioProject);
@@ -398,6 +399,9 @@ work.forEach((w) => Object.assign(w, workContent[w.id] || {}));
 projects.forEach((p) => Object.assign(p, minimal[p.id] || {}));
 work.forEach((w) => { if (xp[w.id]) w.xp = xp[w.id]; });
 projects.forEach((p) => { if (cardSpec[p.id]) p.card = cardSpec[p.id]; });
+// Flagship project, listed first. Its fields live in art.js.
+projects.unshift(artProject);
+
 // About page: the exact homepage accomplishment opens each role, followed by the remaining detail.
 work.forEach((w) => {
   const lead = aboutLead[w.id], home = homeExperience.find((h) => h.id === w.id);
@@ -406,6 +410,7 @@ work.forEach((w) => {
 
 // Each project lives in exactly one category, so the filter counts add up to the total.
 const PRIMARY_CATEGORY = {
+  "agent-regression-tester": "AI/LLM",
   callpilot: "AI/LLM", alphabrief: "AI/LLM", "agent-release-lab": "AI/LLM",
   "invoice-review": "Backend", "inventory-ops": "Backend",
   quoteatlas: "Full-Stack",

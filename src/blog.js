@@ -1,5 +1,56 @@
-/* Blog posts. Body is an array of blocks: { p }, { h }, { ul: [] }, { code }. */
+/* Blog posts. Body is an array of blocks: { p }, { h }, { ul: [] }, { code }, { diagram }, { img }, { links }. */
+import { artShots } from "./art.js";
+
 export const posts = [
+  {
+    slug: "agent-regression-tester-end-to-end",
+    title: "Agent Regression Tester: what breaks when you change an AI agent?",
+    date: "2026-12-03",
+    tags: ["AI Agents", "Evaluation", "Python", "FastAPI", "Reliability"],
+    excerpt:
+      "I ran two versions of the same AI agent across 32 held-out cases. The new prompt passed more trials, but two individual cases regressed. This is how I built a tool to find those failures.",
+    body: [
+      { p: "I was interested in a problem that gets more noticeable once AI agents do more than answer questions. When an agent calls tools, a wrong decision can happen long before the final answer. It might query the wrong service, use a bad argument, miss the relevant evidence, or confidently report a diagnosis the data does not support." },
+      { p: "I wanted to build something that tests those behaviors directly." },
+      { h: "The engineering problem" },
+      { p: "Changing a prompt is easy. Knowing what that change did to the agent is harder. A model can answer the same question differently on two runs, and a new prompt can raise the average while making a few important cases worse." },
+      { p: "So instead of grading only the final answer, I built a regression testing tool that records what the agent actually did." },
+      { h: "What I built" },
+      { p: "From the user's side it does three things: run evaluations, compare versions and investigate failures. An evaluation runs an agent against a fixed dataset, and each trial records the response, the tools the agent asked for, the arguments, the real tool results and the checks that decided the result. The comparison shows what changed between versions. If a case fails, I can open it and see the exact expectation that was not met." },
+      { img: artShots.comparison },
+      { h: "Architecture" },
+      { diagram: "agent-regression-tester" },
+      { p: "The frontend is React and TypeScript. FastAPI exposes the evaluation API, and the command line uses the same evaluation engine. The runner executes one evaluation at a time, records each finished trial in SQLite, and keeps the evaluation logic separate from the agent." },
+      { p: "I kept the architecture small because the interesting problem here is evaluating agent behavior, not operating a distributed platform." },
+      { h: "Building an agent to test" },
+      { p: "I needed a real tool-calling agent to test the system on, so I built a small incident investigator with four read-only tools: service health, metrics, logs and recent deployments. Given an incident, it investigates the service and produces a structured report with its diagnosis and the supporting evidence." },
+      { p: "The model never runs those tools itself. It requests a function call, and the Python code validates the arguments, runs the function and returns the result. That matters because a requested tool call is not the same as a successful one. The incidents come from a controlled simulator, so I can define the correct outcome before the model runs." },
+      { h: "Evaluating behavior instead of wording" },
+      { p: "There are eight kinds of deterministic checks. Some look at whether the right tool ran or got the right arguments. Others check whether the diagnosis matches the expected outcome and whether the cited evidence was actually returned by a tool. A real evidence ID is not enough on its own: it also has to meet the case's support requirements." },
+      { p: "I also separate an empty trace from a missing one. Empty means the agent made no calls. Missing means I can't know what it did. Those should not produce the same result." },
+      { h: "Comparing two versions" },
+      { p: "I wrote 48 incident cases: 16 for development and 32 held out. The development cases showed me where the original prompt failed so I could make a targeted change. Once both versions were frozen, I ran each held-out case three times against each prompt on the same local Qwen2.5-7B model. That is 192 real-model executions." },
+      { img: artShots.results },
+      { p: "The original prompt passed 53 of 96 trials and the new one 60, so 55.2% became 62.5%. But the 95% interval includes zero. I can't claim the new prompt is reliably better. I estimate that interval with a paired bootstrap over cases, not by counting repeated trials as independent cases." },
+      { h: "The failures the average hid" },
+      { p: "Five cases improved, two regressed and 25 stayed the same. One regression is my favorite example. The original prompt passed all three trials; the new one failed all three. The agent checked service health, searched the logs, looked at deployments and queried metrics. It saw the KeyError. Then it returned key_error as the root cause, which is not an allowed classification, when the answer was a bad deployment." },
+      { img: artShots.failure },
+      { p: "It collected useful information and failed to turn it into a valid report. The new prompt also used about 64% more prompt tokens. Looking only at the pass rate would have missed both." },
+      { h: "Testing the evaluator itself" },
+      { p: "An evaluation tool is only useful if its checks can be trusted. I tested successful runs, wrong arguments, invented and irrelevant evidence, forbidden tool requests, missing traces, interrupted runs and incompatible comparisons. The project has 95 automated tests across Python, frontend and browser, with 96% line coverage on the evaluator. I also planted eight defects by hand, and the tests caught all eight." },
+      { p: "GitHub Actions runs the checks, builds the Docker image and verifies that a deliberately worse rule-based agent fails the regression gate." },
+      { h: "What the results do and don't show" },
+      { p: "The experiment uses synthetic incidents and one small local model. The new prompt also had an advantage, because some of its rules named the kinds of log messages the simulator writes. The result is useful for showing the workflow; it does not prove the prompt would help other agents or real incidents. That is one reason I wanted the tool to report uncertainty instead of always picking a winner." },
+      { h: "Try it yourself" },
+      { p: "On the live app you can run small rule-based evaluations (no language model), compare them and investigate failures, and you can explore the recorded LLM experiment. To evaluate a real model, clone the repo and point it at a supported model endpoint. You can also connect your own agent through a documented local Python adapter." },
+      { links: [
+        { label: "Live app", href: "https://agent-regression-tester.onrender.com" },
+        { label: "GitHub", href: "https://github.com/errno404/agent-regression-tester" },
+        { label: "Project page", href: "/projects/agent-regression-tester" },
+        { label: "Experiment report", href: "https://github.com/errno404/agent-regression-tester/blob/main/experiments/REPORT.md" },
+      ] },
+    ],
+  },
   {
     slug: "how-callpilot-works",
     title: "How CallPilot works: a multi-tenant AI phone assistant",
