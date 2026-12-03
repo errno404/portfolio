@@ -142,7 +142,7 @@ export function Detail({ item, kind }) {
       {/* 6. Screenshots, demo and source code */}
       {(item.images?.length > 0 || code.length > 0 || item.article) && (
         <section className="block">
-          <h4>{linksTitle || (isProject ? "Screens, demo and source" : "Links")}</h4>
+          <h4>{linksTitle || (isProject ? (code.length ? "Screens, demo and source" : "Screens and writeup") : "Links")}</h4>
           {item.images?.length > 0 && (
             <div className="shots">
               {item.images.map((src) => (
