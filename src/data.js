@@ -3,9 +3,9 @@ import { projectContent, marioProject, workContent, minimal, xp, cardSpec, homeE
 export const person = {
   name: "Rishi",
   legal: "Hrishit Kumar",
-  email: "hrishitkumar.cs@gmail.com",
+  email: "rishi.sbu@gmail.com",
   phone: "(914) 446-0465",
-  linkedin: "https://www.linkedin.com/in/rishi1111",
+  linkedin: "https://www.linkedin.com/in/rishiblog/",
   github: "https://github.com/errno404",
   resume: "/Rishi_Resume.pdf",
   location: "New York, NY",
