@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Diagram from "./Diagram.jsx";
 import Figure from "./Figure.jsx";
+import CaseStudy from "./CaseStudy.jsx";
 import { GitHubMark, LinkedInMark } from "./Brand.jsx";
 import About from "./About.jsx";
 import { Console, Detail, CoLogo } from "./Dashboard.jsx";
@@ -436,7 +437,7 @@ function ProjectPage({ id }) {
       <a className="back" href="/projects">
         <ArrowLeft size={16} aria-hidden="true" /> All projects
       </a>
-      <Detail item={p} kind="projects" />
+      {p.caseStudy ? <CaseStudy item={p} /> : <Detail item={p} kind="projects" />}
     </div>
   );
 }
