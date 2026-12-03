@@ -121,6 +121,7 @@ export const posts = [
   },
   {
     slug: "release-gates-for-llm-agents",
+    unlisted: true, // kept at its URL, not shown in listings
     title: "My agent got better on average and worse where it mattered",
     date: "2026-11-09",
     tags: ["LLM evaluation", "TypeScript", "Agents"],
@@ -143,6 +144,7 @@ export const posts = [
   },
   {
     slug: "ai-assistant-that-never-makes-things-up",
+    unlisted: true, // kept at its URL, not shown in listings
     title: "I built an AI assistant that isn't allowed to make things up",
     date: "2026-11-08",
     tags: ["CallPilot", "pgvector", "FastAPI", "Voice AI"],
@@ -211,3 +213,5 @@ export const readingTime = (post) => {
     .split(/\s+/).length;
   return Math.max(1, Math.round(words / 220));
 };
+
+export const listedPosts = posts.filter((p) => !p.unlisted);

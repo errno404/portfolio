@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Search, Command, Sparkles, CornerDownLeft } from "lucide-react";
 import { person, projects, skills } from "./data.js";
-import { posts } from "./blog.js";
+import { listedPosts as posts } from "./blog.js";
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

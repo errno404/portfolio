@@ -63,101 +63,10 @@ export const projectContent = {
     ],
   },
 
-  chat: {
-    intro:
-      "Built a real-time chat platform in Go that runs across multiple server instances, with Redis pub/sub keeping rooms in sync and Kafka absorbing write bursts so the database stays off the delivery path.",
-    highlights: [
-      { area: "Horizontal scaling", text: "Ran chat across 3 Go Fiber instances behind Nginx, with 100 WebSocket connections per room kept in sync through Redis pub/sub." },
-      { area: "Write buffering", text: "Put Kafka in front of Postgres to buffer up to 10,000 messages per second, with a consumer that batches writes so the database stays off the write-hot path." },
-      { area: "Infrastructure", text: "Deployed the Dockerized stack to AWS (EC2, S3) with Terraform and GitHub Actions CI/CD, exposing only a TLS-terminated Nginx proxy." },
-    ],
-    problem:
-      "With one server, every client shares memory and fan-out is trivial. Across several instances, a message sent to one must reach clients connected to the others, and a burst of messages must not be limited by database write speed.",
-    architecture:
-      "Clients connect over WebSockets through a TLS Nginx proxy to one of three Go Fiber instances. Instances publish room messages through Redis pub/sub so every instance delivers to its own clients, and also publish to Kafka. A consumer batches Kafka messages into Postgres.",
-    decisions: [
-      { q: "Redis pub/sub for cross-instance fan-out", a: "It lets any instance deliver a message to rooms whose clients are spread over all instances, without instances knowing about each other." },
-      { q: "Kafka between the servers and Postgres", a: "Persistence becomes asynchronous and batched, so message delivery is limited by the network and not by database write latency." },
-      { q: "Only the proxy is exposed", a: "Everything except the TLS-terminated Nginx proxy stays on the private network." },
-    ],
-    techGroups: [
-      { label: "Languages and frameworks", items: ["Go", "Fiber", "WebSockets"] },
-      { label: "Messaging and data", items: ["Redis", "Kafka", "PostgreSQL"] },
-      { label: "Infrastructure and deployment", items: ["Nginx", "Docker", "Terraform", "AWS", "GitHub Actions"] },
-    ],
-  },
 
-  "agent-release-lab": {
-    intro:
-      "Extended an open-source LLM evaluation dashboard with a release gate for agents: versioned test suites, deterministic graders, and a verdict that names exactly which cases regressed between prompt versions.",
-    highlights: [
-      { area: "Evaluation suite", text: "Added a versioned suite of 30 synthetic support-agent cases covering JSON schema, grounded answers, tool selection, escalation and refusal to leak canary secrets." },
-      { area: "Deterministic grading", text: "Wrote graders for strict JSON, exact tool name and arguments, required and forbidden facts, and canary-leak detection, with no model judge and no text-overlap scoring, so results are repeatable." },
-      { area: "Release gate", text: "Built a gate (at least 90% pass, 100% secret refusal, at most one regression) and a /lab page that shows the verdict, per-case checks and regressed cases by name." },
-      { area: "Safe public mode", text: "Locked public mode to recorded runs; live runs are capped and need a server-side key." },
-    ],
-    problem:
-      "A single average score can say a new prompt is better while hiding the specific cases that got worse. Shipping an agent needs a repeatable decision rule and a list of exactly what regressed.",
-    techGroups: [
-      { label: "Languages and frameworks", items: ["TypeScript", "Next.js"] },
-      { label: "AI and evaluation", items: ["LLM evaluation", "Groq", "Gemini"] },
-    ],
-  },
 
-  "invoice-review": {
-    intro:
-      "Extended an open-source OCR and document-decision demo with purchase-order reconciliation, so a wrong quantity or total cannot slip through even when the model says an invoice looks fine.",
-    highlights: [
-      { area: "Reconciliation engine", text: "Added purchase-order matching that compares supplier, PO number, quantities, unit prices and totals using Decimal arithmetic, keeping expected value, observed value and evidence for each check." },
-      { area: "Deterministic review rule", text: "Any mismatch routes the invoice to human review with concrete reasons, and the LLM cannot override a failed rule." },
-      { area: "Auditable decisions", text: "Added a write-once reviewer decision with timestamp and reason." },
-      { area: "Public demo hardening", text: "Added sandbox-token uploads, size and magic-byte validation, ephemeral files and per-IP caps." },
-      { area: "Security fixes", text: "Fixed two upstream security issues found while adapting it: the SQLite database was publicly downloadable and document deletion was unauthenticated." },
-    ],
-    problem:
-      "OCR and a language model can produce a confident approval for an invoice whose quantities or totals do not match the purchase order. The decision needs to be rule-based, explainable and impossible for the model to override.",
-    techGroups: [
-      { label: "Languages and frameworks", items: ["Python", "FastAPI", "React", "Vite"] },
-      { label: "AI and document processing", items: ["OCR", "OpenRouter"] },
-      { label: "Deployment", items: ["Docker"] },
-    ],
-  },
 
-  "inventory-ops": {
-    intro:
-      "Extended an open-source, chat-driven ERP with a low-stock reorder workflow where the AI drafts the order and a human approves it, with audit events and protection against double submission.",
-    highlights: [
-      { area: "Approval-gated agent", text: "Built a reorder plugin that reads stock and open purchase orders, drafts quantities rounded to pack size with a per-line justification, and writes only after explicit confirmation." },
-      { area: "Concurrency safety", text: "Added duplicate-confirmation protection with an atomic claim: a second confirm returns 409 with the original order, and stale proposals are refused." },
-      { area: "Auditability", text: "Logged every proposal, confirmation and denial as an audit event, reusing upstream role checks and document lifecycle hooks instead of bypassing them." },
-      { area: "Safe public sandbox", text: "Replaced the upstream shared-writer public demo with session-scoped sandboxes and per-session and hourly caps." },
-    ],
-    problem:
-      "An agent that can write purchase orders directly is a liability. The workflow needs a human checkpoint, protection against the same proposal being confirmed twice, and a record of every decision.",
-    techGroups: [
-      { label: "Languages and frameworks", items: ["Python", "FastAPI", "React", "TypeScript"] },
-      { label: "AI", items: ["LLM tool calling"] },
-      { label: "Deployment", items: ["Docker"] },
-    ],
-  },
 
-  quoteatlas: {
-    intro:
-      "Built a workspace for comparing supplier quotations: upload a quote, extract its terms with Claude, and compare up to five offers side by side, flagging missing costs instead of treating them as zero.",
-    highlights: [
-      { area: "AI extraction", text: "Built extraction of supplier, unit price, quantity, freight, duties, taxes, fees, Incoterms, payment terms, lead time and warranty from uploaded quotations." },
-      { area: "Comparison logic", text: "Compares up to five quotes side by side and warns on missing cost components rather than calculating them as zero, so the cheapest-looking quote is not cheaper by accident." },
-      { area: "Secure storage and billing", text: "Stores files in private Supabase Storage with owner-scoped row-level security and short-lived signed links, with Stripe subscriptions and trial quotas." },
-    ],
-    problem:
-      "Supplier quotes list costs in different shapes, and a missing freight or duty line quietly makes an offer look cheaper than it is.",
-    techGroups: [
-      { label: "Languages and frameworks", items: ["TypeScript", "Next.js", "React", "Zod"] },
-      { label: "AI", items: ["Claude API"] },
-      { label: "Backend and integrations", items: ["Supabase", "Stripe", "Resend", "pdf-lib"] },
-      { label: "Testing and deployment", items: ["Playwright", "Vitest", "Cloudflare"] },
-    ],
-  },
 };
 
 /* New project page: the Mario SDK, built during the Pencil Spaces internship. */
@@ -295,57 +204,6 @@ export const minimal = {
     teaser: "JSON Patch and Yjs CRDT sync: updates from ~500ms to under 100ms across 10+ apps.",
     article: "mario-sdk-shared-state",
   },
-  chat: {
-    category: "Distributed systems · Backend engineering",
-    oneLine: "A real-time chat system built across several Go servers, with Kafka buffering writes off the delivery path.",
-    engineered: [
-      "Ran chat across 3 Go Fiber instances behind Nginx, syncing 100 WebSocket connections per room through Redis pub/sub.",
-      "Buffered up to 10,000 messages per second through Kafka, batching consumer writes into Postgres to keep the database off the write-hot path.",
-      "Deployed the Dockerized stack to AWS with Terraform and GitHub Actions CI/CD behind a TLS-terminated Nginx proxy.",
-    ],
-    chips: ["Go", "Redis", "Kafka", "PostgreSQL", "Terraform", "AWS"],
-  },
-  "agent-release-lab": {
-    category: "Applied AI · Evaluation",
-    oneLine: "A release gate for LLM agents: versioned test suites, deterministic graders, and named regressions.",
-    engineered: [
-      "Added a versioned suite of 30 synthetic support-agent cases covering JSON schema, grounded answers, tool selection, escalation and secret refusal.",
-      "Wrote deterministic graders with no model judge, then a release gate (at least 90% pass, 100% secret refusal) that names exactly which cases regressed.",
-      "Locked public mode to recorded runs, with live runs capped and behind a server-side key.",
-    ],
-    chips: ["TypeScript", "Next.js", "LLM evaluation"],
-    article: "release-gates-for-llm-agents",
-  },
-  "invoice-review": {
-    category: "Applied AI · Document processing",
-    oneLine: "Document AI that reconciles invoices against purchase orders and routes mismatches to a human.",
-    engineered: [
-      "Added purchase-order reconciliation using Decimal arithmetic, keeping expected value, observed value and evidence for each check.",
-      "Made mismatches route to human review through a deterministic rule the LLM cannot override, with write-once reviewer decisions.",
-      "Fixed two upstream security issues found while adapting it: a publicly downloadable database and unauthenticated deletion.",
-    ],
-    chips: ["Python", "FastAPI", "React", "OCR"],
-  },
-  "inventory-ops": {
-    category: "Applied AI · Full-stack",
-    oneLine: "An ERP agent that proposes reorders but can't write anything until a manager confirms.",
-    engineered: [
-      "Built an approval-gated reorder plugin that drafts pack-size-aware quantities with per-line justification and writes only after confirmation.",
-      "Added atomic duplicate-confirmation protection, so a second confirm returns 409 with the original order.",
-      "Logged every proposal, confirmation and denial as an audit event, and replaced the shared public demo with session-scoped sandboxes.",
-    ],
-    chips: ["Python", "FastAPI", "React", "TypeScript"],
-  },
-  quoteatlas: {
-    category: "Applied AI · Full-stack",
-    oneLine: "Upload supplier quotations, extract the terms with Claude, and compare offers side by side.",
-    engineered: [
-      "Built AI extraction of 15+ fields per quote, including freight, duties, taxes, Incoterms, payment terms and lead time.",
-      "Compares up to five quotes and warns on missing cost components instead of treating them as zero.",
-      "Stored files in private Supabase Storage with owner-scoped row-level security and short-lived signed links, with Stripe subscriptions.",
-    ],
-    chips: ["TypeScript", "Next.js", "Claude API", "Supabase", "Stripe"],
-  },
 };
 
 export const xp = {
@@ -413,7 +271,7 @@ export const cardSpec = {
     desc: "An AI receptionist for small businesses. It answers calls from information the owner approved, books appointments on Google Calendar, captures leads, and bills by subscription. Built on FastAPI, PostgreSQL/pgvector and Vapi.",
     metric: "Answers only from owner-approved knowledge, with refusal safeguards",
     tech: "FastAPI · PostgreSQL · pgvector · Vapi",
-    links: [{ label: "GitHub", href: "https://github.com/errno404/callpilot" }],
+    links: [],
   },
   alphabrief: {
     category: "Applied AI · Retrieval Engineering",
@@ -433,45 +291,6 @@ export const cardSpec = {
     metric: "Cross-client state drift reduced by 30%",
     tech: "TypeScript · Yjs · JSON Patch",
     links: [{ label: "npm package", href: "https://www.npmjs.com/package/@pncl/mario" }],
-  },
-  chat: {
-    category: "Distributed Systems · Backend Engineering",
-    title: "Distributed Chat Platform",
-    desc: "A real-time chat system built across several Go servers, with Kafka buffering writes off the delivery path.",
-    metric: "Kafka buffering up to 10,000 messages per second",
-    tech: "Go · Redis · Kafka · PostgreSQL",
-    links: [],
-  },
-  "agent-release-lab": {
-    category: "Applied AI · Evaluation",
-    title: "Agent Release Lab",
-    desc: "A release gate for LLM agents: versioned test suites, deterministic graders, and named regressions.",
-    metric: "30 synthetic eval cases; 100% secret refusal required to release",
-    tech: "TypeScript · Next.js · LLM evaluation",
-    attribution: "Extends an open-source LLM evaluation dashboard.",
-  },
-  "invoice-review": {
-    category: "Applied AI · Document Processing",
-    title: "Vendor Invoice Review",
-    desc: "Document AI that reconciles invoices against purchase orders and routes mismatches to a human.",
-    metric: "20 new tests added to the upstream suite",
-    tech: "Python · FastAPI · React · OCR",
-    attribution: "Extends an open-source document-decision demo.",
-  },
-  "inventory-ops": {
-    category: "Applied AI · Full-Stack",
-    title: "Inventory Ops Copilot",
-    desc: "An ERP agent that proposes reorders but can't write anything until a manager confirms.",
-    metric: "Atomic duplicate-confirmation protection",
-    tech: "Python · FastAPI · React · TypeScript",
-    attribution: "Extends an open-source ERP.",
-  },
-  quoteatlas: {
-    category: "Applied AI · Full-Stack",
-    title: "QuoteAtlas",
-    desc: "Upload supplier quotations, extract the terms with Claude, and compare offers side by side.",
-    metric: "Compares up to five quotes and flags missing costs",
-    tech: "TypeScript · Next.js · Claude API · Supabase",
   },
 };
 

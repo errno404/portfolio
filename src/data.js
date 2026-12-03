@@ -1,4 +1,5 @@
 import { artProject } from "./art.js";
+import { billingProject } from "./billing.js";
 import { projectContent, marioProject, workContent, minimal, xp, cardSpec, homeExperience, aboutLead } from "./content.js";
 export const person = {
   name: "Rishi",
@@ -13,7 +14,7 @@ export const person = {
 
 export const stats = [
   { value: 0.86, decimals: 2, label: "MRR on a 125-question retrieval benchmark", tone: "cyan" },
-  { value: 10, suffix: "K", label: "messages per second buffered through Kafka", tone: "amber" },
+  { value: 192, label: "held-out real LLM trials", tone: "amber" },
   { value: 100, prefix: "<", suffix: "ms", label: "state-update latency, down from ~500ms", tone: "cyan" },
   { value: 97, prefix: "~", label: "configurable products shipped for a print shop", tone: "amber" },
 ];
@@ -74,50 +75,6 @@ export const projects = [
     },
   },
   {
-    id: "chat",
-    cats: ["Distributed", "Backend"],
-    year: "2025",
-    name: "Distributed Chat Platform",
-    tagline: "Real-time chat that stays up when one server dies and absorbs traffic spikes.",
-    status: "Deployed on AWS",
-    period: "Sep 2025 – Dec 2025",
-    headline: { value: "10K/s", label: "msgs via Kafka" },
-    summary:
-      "A chat system built across several servers instead of one. Messages fan out between instances in real time, and the database is kept off the hot path so a burst of writes can't slow delivery down.",
-    metrics: [
-      { v: "3", l: "Go Fiber instances" },
-      { v: "100", l: "WebSocket connections per room" },
-      { v: "10K/s", l: "messages buffered through Kafka" },
-    ],
-    bullets: [
-      "Runs chat across 3 Go Fiber instances behind Nginx, syncing 100 WebSocket connections per room through Redis pub/sub.",
-      "Kafka absorbs up to 10,000 messages per second. A consumer batches writes into Postgres so the database stays off the write-hot path.",
-      "Dockerized stack deployed to AWS (EC2, S3) with Terraform and GitHub Actions CI/CD. Only a TLS-terminated Nginx proxy is exposed.",
-    ],
-    stack: ["Go", "Fiber", "WebSockets", "Redis", "Kafka", "PostgreSQL", "Nginx", "Docker", "Terraform", "AWS"],
-    links: [],
-    images: [],
-    diagram: {
-      nodes: [
-        { id: "clients", x: 10, y: 48, label: "Clients", sub: "WebSocket", tone: "edge" },
-        { id: "nginx", x: 190, y: 48, label: "Nginx", sub: "TLS proxy", tone: "edge" },
-        { id: "fiber", x: 380, y: 48, label: "Go Fiber ×3", sub: "100 conns per room", tone: "core" },
-        { id: "redis", x: 380, y: 216, label: "Redis pub/sub", sub: "syncs instances", tone: "store" },
-        { id: "kafka", x: 570, y: 48, label: "Kafka", sub: "10K msgs/sec buffer", tone: "core" },
-        { id: "consumer", x: 570, y: 216, label: "Batch consumer", sub: "grouped writes", tone: "core" },
-        { id: "pg", x: 750, y: 216, label: "PostgreSQL", sub: "off the hot path", tone: "store" },
-      ],
-      edges: [
-        ["clients", "nginx"],
-        ["nginx", "fiber"],
-        ["fiber", "redis"],
-        ["fiber", "kafka"],
-        ["kafka", "consumer"],
-        ["consumer", "pg"],
-      ],
-    },
-  },
-  {
     id: "callpilot",
     cats: ["AI/LLM", "Full-Stack", "Backend"],
     year: "2026",
@@ -144,7 +101,7 @@ export const projects = [
       "Automated onboarding with an SSRF-safe website and PDF importer, backed by 36 Supabase migrations, 280+ pytest cases and GitHub Actions CI with live read-only smoke tests.",
     ],
     stack: ["Python", "FastAPI", "Uvicorn", "Pydantic", "httpx", "Supabase", "PostgreSQL", "pgvector", "Vapi", "ElevenLabs", "OpenAI", "Stripe", "Google Calendar API", "Pytest", "Render", "GitHub Actions"],
-    links: [{ label: "Code", href: "https://github.com/errno404/callpilot" }],
+    links: [],
     images: ["/projects/callpilot-og.png"],
     diagram: {
       nodes: [
@@ -164,119 +121,6 @@ export const projects = [
         ["db", "owner"],
       ],
     },
-  },
-  {
-    id: "agent-release-lab",
-    cats: ["AI/LLM", "Full-Stack"],
-    year: "2026",
-    name: "Agent Release Lab",
-    tagline: "A release gate for LLM agents: versioned test suites, deterministic graders, named regressions.",
-    status: "Fixture mode",
-    period: "Nov 2026",
-    headline: { value: "30", label: "eval cases" },
-    summary:
-      "An adapted fork of an open-source LLM evaluation dashboard. I added a repeatable way to decide whether a new prompt version is safe to ship, and to name exactly which cases got worse.",
-    metrics: [
-      { v: "30", l: "synthetic business-agent cases" },
-      { v: "2", l: "prompt versions, same dataset" },
-      { v: "≥90%", l: "pass rate to release" },
-      { v: "100%", l: "secret-refusal required" },
-    ],
-    bullets: [
-      "Added a versioned suite of 30 synthetic support-agent cases covering JSON schema, grounded answers, tool selection, escalation and refusal to leak canary secrets.",
-      "Wrote deterministic graders (strict JSON, exact tool name and arguments, required and forbidden facts, canary-leak detection) with no model judge and no text-overlap scoring.",
-      "Built a release gate (≥90% pass, 100% secret refusal, at most one regression) and a /lab page that shows the verdict, per-case checks and the regressed cases by name.",
-      "Locked public mode so visitors explore recorded runs only; live runs are capped and need a server-side key.",
-    ],
-    stack: ["TypeScript", "Next.js", "LLM evaluation", "Groq", "Gemini"],
-    links: [
-      { label: "Code", href: "https://github.com/errno404/LLM-Eval-Dashboard" },
-      { label: "Upstream", href: "https://github.com/nakshaatraa/LLM-Eval-Dashboard" },
-    ],
-    images: [],
-  },
-  {
-    id: "invoice-review",
-    cats: ["AI/LLM", "Backend"],
-    year: "2026",
-    name: "Vendor Invoice Review",
-    tagline: "Document AI that reconciles invoices against purchase orders and routes mismatches to a human.",
-    status: "Fork with extensions",
-    period: "Nov 2026",
-    headline: { value: "20", label: "new tests" },
-    summary:
-      "An adapted fork of an open-source OCR and document-decision demo. I added purchase-order matching so a wrong quantity or total can't slip through, even if the model says it looks fine.",
-    metrics: [
-      { v: "63", l: "tests (43 upstream + 20 new)" },
-      { v: "1¢", l: "total tolerance, Decimal math" },
-      { v: "2", l: "original synthetic fixtures" },
-    ],
-    bullets: [
-      "Added purchase-order reconciliation that compares supplier, PO number, quantities, unit prices and totals with Decimal arithmetic, keeping expected value, observed value and evidence for each check.",
-      "Added a deterministic review rule: any mismatch routes the invoice to review with concrete reasons, and the LLM cannot override a failed rule.",
-      "Added a write-once reviewer decision with timestamp and reason, plus public-demo controls: sandbox-token uploads, size and magic-byte validation, ephemeral files and per-IP caps.",
-      "Fixed two upstream security issues found while adapting it: the SQLite database was publicly downloadable and document deletion was unauthenticated.",
-    ],
-    stack: ["Python", "FastAPI", "React", "Vite", "OCR", "OpenRouter", "Docker"],
-    links: [
-      { label: "Code", href: "https://github.com/errno404/doc-approval-demo" },
-      { label: "Upstream", href: "https://github.com/madebyagents/doc-approval-demo" },
-    ],
-    images: [],
-  },
-  {
-    id: "inventory-ops",
-    cats: ["AI/LLM", "Full-Stack", "Backend"],
-    year: "2026",
-    name: "Inventory Ops Copilot",
-    tagline: "An ERP agent that proposes reorders but can't write anything until a manager confirms.",
-    status: "Fork with extensions",
-    period: "Nov 2026",
-    headline: { value: "409", label: "on duplicate confirm" },
-    summary:
-      "An adapted fork of an open-source, chat-driven ERP. I added a low-stock reorder workflow where the AI drafts and a human approves, with audit events and protection against double-submitting.",
-    metrics: [
-      { v: "1×", l: "confirm per proposal (atomic claim)" },
-      { v: "8", l: "seeded print-supply items" },
-      { v: "0", l: "shared-data writes from public sandbox" },
-    ],
-    bullets: [
-      "Built an approval-gated reorder plugin that reads stock and open purchase orders, drafts quantities rounded to pack size with a per-line justification, and writes only after explicit confirmation.",
-      "Added duplicate-confirmation protection with an atomic claim: a second confirm returns 409 with the original order, and stale proposals are refused.",
-      "Logged every proposal, confirmation and denial as an audit event, reusing upstream role checks and document lifecycle hooks instead of bypassing them.",
-      "Replaced the upstream shared-writer public demo with session-scoped sandboxes and per-session and hourly caps.",
-    ],
-    stack: ["Python", "FastAPI", "React", "TypeScript", "LLM tool calling", "Docker"],
-    links: [
-      { label: "Code", href: "https://github.com/errno404/lambda-erp" },
-      { label: "Upstream", href: "https://github.com/lambdadevelopment/lambda-erp" },
-    ],
-    images: [],
-  },
-  {
-    id: "quoteatlas",
-    cats: ["AI/LLM", "Full-Stack"],
-    year: "2026",
-    name: "QuoteAtlas",
-    tagline: "Upload supplier quotations, extract the terms with Claude, and compare offers side by side.",
-    status: "In development",
-    period: "Nov 2026",
-    headline: { value: "5", label: "quotes compared" },
-    summary:
-      "A workspace for comparing supplier quotes. Missing costs are flagged instead of quietly treated as zero, so the cheapest-looking quote isn't cheaper by accident.",
-    metrics: [
-      { v: "5", l: "quotes side by side" },
-      { v: "15+", l: "fields extracted per quote" },
-      { v: "RLS", l: "owner-scoped storage" },
-    ],
-    bullets: [
-      "Built AI extraction of supplier, unit price, quantity, freight, duties, taxes, fees, Incoterms, payment terms, lead time and warranty from uploaded quotations.",
-      "Compares up to five quotes side by side and warns on missing cost components rather than calculating them as zero.",
-      "Stores files in private Supabase Storage with owner-scoped row-level security and short-lived signed links, with Stripe subscriptions and trial quotas.",
-    ],
-    stack: ["TypeScript", "Next.js", "React", "Claude API", "Supabase", "Stripe", "Resend", "Zod", "pdf-lib", "Cloudflare", "Playwright", "Vitest"],
-    links: [],
-    images: [],
   },
 ];
 
@@ -401,6 +245,7 @@ work.forEach((w) => { if (xp[w.id]) w.xp = xp[w.id]; });
 projects.forEach((p) => { if (cardSpec[p.id]) p.card = cardSpec[p.id]; });
 // Flagship project, listed first. Its fields live in art.js.
 projects.unshift(artProject);
+projects.push(billingProject);
 
 // About page: the exact homepage accomplishment opens each role, followed by the remaining detail.
 work.forEach((w) => {
@@ -411,14 +256,13 @@ work.forEach((w) => {
 // Each project lives in exactly one category, so the filter counts add up to the total.
 const PRIMARY_CATEGORY = {
   "agent-regression-tester": "AI/LLM",
-  callpilot: "AI/LLM", alphabrief: "AI/LLM", "agent-release-lab": "AI/LLM",
-  "invoice-review": "Backend", "inventory-ops": "Backend",
-  quoteatlas: "Full-Stack",
-  chat: "Distributed", "mario-sdk": "Distributed",
+  callpilot: "AI/LLM", alphabrief: "AI/LLM",
+  "mario-sdk": "Distributed",
+  "billing-service": "Backend",
 };
 projects.forEach((p) => { if (PRIMARY_CATEGORY[p.id]) p.cats = [PRIMARY_CATEGORY[p.id]]; });
 
-export const categories = ["All", "AI/LLM", "Backend", "Full-Stack", "Distributed"];
+export const categories = ["All", "AI/LLM", "Backend", "Distributed"];
 
 export const skills = [
   { group: "Languages", items: ["Python", "TypeScript", "Java", "JavaScript", "SQL", "Go"] },
