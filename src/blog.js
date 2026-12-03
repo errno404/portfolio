@@ -66,8 +66,6 @@ export const posts = [
         "280+ pytest cases and 36 Supabase migrations, with CI that includes live read-only smoke tests.",
         "An SSRF-safe website and PDF importer for onboarding a business's existing content.",
       ] },
-      { h: "What is next" },
-      { p: "The next step is measuring the assistant on supervised real calls: task completion, response latency and unsupported-answer rate. Until that data exists, I would rather say what the system is designed to do than claim results it has not been measured on." },
     ],
   },
   {
