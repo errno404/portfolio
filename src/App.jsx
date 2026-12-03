@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import Diagram from "./Diagram.jsx";
+import Figure from "./Figure.jsx";
 import { GitHubMark, LinkedInMark } from "./Brand.jsx";
 import About from "./About.jsx";
 import { Console, Detail, CoLogo } from "./Dashboard.jsx";
@@ -507,6 +508,16 @@ function PostPage({ slug }) {
           ) : b.diagram ? (
             <div key={i} className="diagram-scroll post-diagram">
               <Diagram {...projects.find((x) => x.id === b.diagram).diagram} label={`Architecture of ${b.diagram}`} />
+            </div>
+          ) : b.img ? (
+            <Figure key={i} {...b.img} />
+          ) : b.links ? (
+            <div key={i} className="links">
+              {b.links.map((l) => (
+                <a key={l.href} className="btn btn-small" href={l.href} {...(l.href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })}>
+                  {l.label}
+                </a>
+              ))}
             </div>
           ) : b.code ? (
             <pre key={i}>

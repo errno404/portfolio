@@ -21,8 +21,8 @@ export function ProjectCard({ p, compact }) {
           Project details
         </a>
         {links.map((l) => (
-          <a key={l.href} className="btn btn-small" href={l.href} target="_blank" rel="noreferrer">
-            {l.label} <ArrowUpRight size={14} aria-hidden="true" />
+          <a key={l.href} className="btn btn-small" href={l.href} {...(l.internal ? {} : { target: "_blank", rel: "noreferrer" })}>
+            {l.label} {!l.internal && <ArrowUpRight size={14} aria-hidden="true" />}
           </a>
         ))}
       </div>
