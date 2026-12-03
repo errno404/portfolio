@@ -1450,3 +1450,5 @@ html, body { overflow-x: clip; }
 .case-links { margin: 14px 0; }
 .case-experiment .detail-summary { margin-top: 12px; }
 @media (max-width: 640px) { .detail-head.case-head { flex-direction: column; gap: 10px; } }
+.case-experiment .links { margin-top: 20px; }
+.diagram-scroll.case-diagram { margin-top: 20px; }
