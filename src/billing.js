@@ -50,6 +50,7 @@ export const billingProject = {
   stack: ["Go", "gRPC", "Cloud Spanner", "Protocol Buffers", "Docker"],
   links: [{ label: "GitHub", href: REPO }, { label: "CI run", href: CI }],
   images: [],
+  article: "billing-same-request-twice",
   card: {
     category: "Backend Engineering · Transactional Systems",
     title: "Subscription Billing Service",
