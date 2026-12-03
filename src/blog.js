@@ -32,8 +32,8 @@ export const posts = [
       { links: [
         { label: "Project page", href: "/projects/agent-regression-tester" },
         { label: "Live app", href: "https://agent-regression-tester.onrender.com" },
-        { label: "GitHub", href: "https://github.com/errno404/agent-regression-tester" },
-        { label: "Experiment report", href: "https://github.com/errno404/agent-regression-tester/blob/main/experiments/REPORT.md" },
+        { label: "GitHub", href: "https://github.com/rishi-swe/agent-regression-tester" },
+        { label: "Experiment report", href: "https://github.com/rishi-swe/agent-regression-tester/blob/main/experiments/REPORT.md" },
       ] },
     ],
   },
@@ -63,8 +63,8 @@ export const posts = [
       { p: "Idempotency is less about detecting duplicates than about deciding what commits together. Once the key and its effects share a transaction, most of the awkward cases disappear." },
       { links: [
         { label: "Project page", href: "/projects/billing-service" },
-        { label: "GitHub", href: "https://github.com/errno404/billing-service" },
-        { label: "CI run", href: "https://github.com/errno404/billing-service/actions/runs/44648700697" },
+        { label: "GitHub", href: "https://github.com/rishi-swe/billing-service" },
+        { label: "CI run", href: "https://github.com/rishi-swe/billing-service/actions/runs/44648700697" },
       ] },
     ],
   },
@@ -94,7 +94,7 @@ export const posts = [
       { links: [
         { label: "Project page", href: "/projects/alphabrief" },
         { label: "Live demo", href: "https://secfrontend.vercel.app/" },
-        { label: "GitHub", href: "https://github.com/errno404/sec-rag-engine" },
+        { label: "GitHub", href: "https://github.com/rishi-swe/sec-rag-engine" },
       ] },
     ],
   },

@@ -7,7 +7,7 @@ export const person = {
   email: "rishi.sbu@gmail.com",
   phone: "(914) 446-0465",
   linkedin: "https://www.linkedin.com/in/rishiblog/",
-  github: "https://github.com/errno404",
+  github: "https://github.com/rishi-swe",
   resume: "/Rishi_Resume.pdf",
   location: "New York, NY",
 };
@@ -52,7 +52,7 @@ export const projects = [
     stack: ["Python", "FastAPI", "Pydantic", "SQLAlchemy", "Alembic", "PostgreSQL", "pgvector", "Pinecone", "BM25", "Cohere Rerank", "OpenAI", "Redis", "BeautifulSoup", "yfinance", "SEC EDGAR", "Pytest", "Next.js", "React", "TypeScript", "Playwright", "Vitest"],
     links: [
       { label: "Live demo", href: "https://secfrontend.vercel.app/" },
-      { label: "Code", href: "https://github.com/errno404/sec-rag-engine" },
+      { label: "Code", href: "https://github.com/rishi-swe/sec-rag-engine" },
     ],
     images: ["/projects/alphabrief-hero.webp", "/projects/alphabrief-panel.webp"],
     diagram: {
