@@ -24,7 +24,7 @@ import { StackTiles, ExpertiseRows } from "./Stack.jsx";
 import { NeuralPortrait, CommandPalette, PaletteButton, Terminal, ReadingProgress, CursorGlow, useAmbient } from "./Interactive.jsx";
 import { person, stats, projects, work, skills, education, featured, categories } from "./data.js";
 import { skillGroups, homeExperience } from "./content.js";
-import { posts } from "./blog.js";
+import { posts, listedPosts } from "./blog.js";
 
 function useCountUp(target, decimals = 0, duration = 1400) {
   const [val, setVal] = useState(0);
@@ -386,7 +386,7 @@ function HomePage() {
             All posts <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
-        <PostList list={posts.slice(0, 2)} />
+        <PostList list={listedPosts.slice(0, 2)} />
       </section>
       <section className="about-section beyond" aria-labelledby="otc-title">
         <h2 id="otc-title">Beyond engineering</h2>
@@ -431,7 +431,12 @@ function ProjectsPage() {
 
 function ProjectPage({ id }) {
   const p = projects.find((x) => x.id === id);
-  if (!p) return <NotFound />;
+  if (!p)
+    return (
+      <PageHead label="Projects" title="Project not available">
+        This project is no longer part of the portfolio. <a href="/projects">See all projects</a>
+      </PageHead>
+    );
   return (
     <div className="page-narrow">
       <a className="back" href="/projects">
@@ -471,7 +476,7 @@ function BlogPage() {
       <PageHead label="Writing" title="Engineering notes">
         Technical decisions, performance improvements, and lessons from systems I've built.
       </PageHead>
-      <PostList list={posts} />
+      <PostList list={listedPosts} />
     </div>
   );
 }

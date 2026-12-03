@@ -1455,3 +1455,4 @@ html, body { overflow-x: clip; }
 .diagram-scroll.case-diagram { margin-top: 20px; }
 /* The diagram is too wide to read on a phone; the architecture paragraph says the same thing. */
 @media (max-width: 640px) { .diagram-scroll.case-diagram { display: none; } }
+.diagram-scroll.spaced-diagram { margin-top: 16px; }

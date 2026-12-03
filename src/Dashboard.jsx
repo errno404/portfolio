@@ -27,6 +27,9 @@ export function Detail({ item, kind }) {
   const isProject = kind === "projects";
   const title = (item.card && item.card.title) || item.name;
   const code = item.links || [];
+  // Optional per-project fields.
+  // eslint-disable-next-line react/prop-types
+  const { note, resultsTitle, linksTitle } = item;
   return (
     <article className="detail" key={item.id} aria-live="polite">
       {/* 1. Title and concise description */}
@@ -72,7 +75,7 @@ export function Detail({ item, kind }) {
           {item.why && <p className="detail-note"><strong>Why I built it.</strong> {item.why}</p>}
           {item.architecture && <p className="detail-summary">{item.architecture}</p>}
           {item.diagram && (
-            <div className="diagram-scroll">
+            <div className={note ? "diagram-scroll spaced-diagram" : "diagram-scroll"}>
               <Diagram {...item.diagram} label={`Architecture of ${item.name}`} />
             </div>
           )}
@@ -92,7 +95,7 @@ export function Detail({ item, kind }) {
       {/* 4. Results and technical evaluation */}
       {(item.metrics?.length > 0 || item.results?.length > 0) && (
         <section className="block">
-          <h4>Results and evaluation</h4>
+          <h4>{resultsTitle || "Results and evaluation"}</h4>
           {item.metrics?.length > 0 && (
             <div className="metrics">
               {item.metrics.map((m) => (
@@ -115,6 +118,7 @@ export function Detail({ item, kind }) {
               </tbody>
             </table>
           )}
+          {note && <p className="detail-note"><strong>Scope.</strong> {note}</p>}
         </section>
       )}
 
@@ -138,7 +142,7 @@ export function Detail({ item, kind }) {
       {/* 6. Screenshots, demo and source code */}
       {(item.images?.length > 0 || code.length > 0 || item.article) && (
         <section className="block">
-          <h4>{isProject ? "Screens, demo and source" : "Links"}</h4>
+          <h4>{linksTitle || (isProject ? "Screens, demo and source" : "Links")}</h4>
           {item.images?.length > 0 && (
             <div className="shots">
               {item.images.map((src) => (
